@@ -57,6 +57,14 @@ gems:
   version: '0'
   source:
     type: stdlib
+- name: multipart-post
+  version: '2.4'
+  source:
+    type: git
+    name: ruby/gem_rbs_collection
+    revision: 4f0b7f0eeb14f833cad145d8b22444ec5cb7be4d
+    remote: https://github.com/ruby/gem_rbs_collection.git
+    repo_dir: gems
 - name: net-http
   version: '0'
   source:

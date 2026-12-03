@@ -115,7 +115,7 @@ module Line
 
           file_params, non_file_params = form_params.partition { |_, value| value.is_a?(File) }.map(&:to_h) # steep:ignore NoMethod
           params = Line::Bot::V2::Utils.deep_to_hash(non_file_params).merge(
-            file_params.transform_values { |value| UploadIO.new(value, 'text/plain', File.basename(value.path)) }
+            file_params.transform_values { |value| Multipart::Post::UploadIO.new(value, 'text/plain', File.basename(value.path)) }
           )
 
           http_class.new(request_url, params, request_headers)
