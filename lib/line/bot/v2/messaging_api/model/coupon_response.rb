@@ -26,8 +26,14 @@ module Line
           #   @return [String,nil] Detailed description of the coupon. Displayed to users.
           attr_accessor :description
           # @!attribute [rw] end_timestamp
-          #   @return [Integer,nil] Coupon expiration time (epoch seconds). Coupon cannot be used after this time.
+          #   @return [Integer,nil] End time for coupon usage (epoch seconds). Contains the endTimestamp specified at creation, or a future timestamp when endTimestamp was omitted. 
           attr_accessor :end_timestamp
+          # @!attribute [rw] acquire_end_timestamp
+          #   @return [Integer,nil] End time for coupon acquisition (epoch seconds). Null when acquisition has no end time. 
+          attr_accessor :acquire_end_timestamp
+          # @!attribute [rw] expiration_day
+          #   @return [Integer,nil] Number of days a ticket remains usable after acquisition. Null when the coupon does not expire based on the ticket acquisition date. 
+          attr_accessor :expiration_day
           # @!attribute [rw] image_url
           #   @return [String,nil] URL of the main image representing the coupon. Displayed in the coupon list.
           attr_accessor :image_url
@@ -72,7 +78,9 @@ module Line
           # @param barcode_image_url [String,nil] URL of the barcode image associated with the coupon. Used for in-store redemption.
           # @param coupon_code [String,nil] Unique code to be presented by the user to redeem the coupon.
           # @param description [String,nil] Detailed description of the coupon. Displayed to users.
-          # @param end_timestamp [Integer,nil] Coupon expiration time (epoch seconds). Coupon cannot be used after this time.
+          # @param end_timestamp [Integer,nil] End time for coupon usage (epoch seconds). Contains the endTimestamp specified at creation, or a future timestamp when endTimestamp was omitted. 
+          # @param acquire_end_timestamp [Integer,nil] End time for coupon acquisition (epoch seconds). Null when acquisition has no end time. 
+          # @param expiration_day [Integer,nil] Number of days a ticket remains usable after acquisition. Null when the coupon does not expire based on the ticket acquisition date. 
           # @param image_url [String,nil] URL of the main image representing the coupon. Displayed in the coupon list.
           # @param max_acquire_count [Integer,nil] Maximum number of coupons that can be issued in total.
           # @param max_use_count_per_ticket [Integer,nil] Maximum number of times a single coupon ticket can be used.
@@ -92,6 +100,8 @@ module Line
             coupon_code: nil,
             description: nil,
             end_timestamp: nil,
+            acquire_end_timestamp: nil,
+            expiration_day: nil,
             image_url: nil,
             max_acquire_count: nil,
             max_use_count_per_ticket: nil,
@@ -113,6 +123,8 @@ module Line
             @coupon_code = coupon_code
             @description = description
             @end_timestamp = end_timestamp
+            @acquire_end_timestamp = acquire_end_timestamp
+            @expiration_day = expiration_day
             @image_url = image_url
             @max_acquire_count = max_acquire_count
             @max_use_count_per_ticket = max_use_count_per_ticket

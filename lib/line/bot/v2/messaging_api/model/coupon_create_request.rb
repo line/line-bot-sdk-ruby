@@ -11,7 +11,7 @@ module Line
   module Bot
     module V2
       module MessagingApi
-        # Request object for creating a coupon. Contains all configurable coupon properties.
+        # Request object for creating a coupon. Contains all configurable coupon properties. Specify the coupon period using one of these patterns: - endTimestamp - acquireEndTimestamp with expirationDay - expirationDay only - no period fields 
         class CouponCreateRequest
           # @!attribute [rw] acquisition_condition
           #   @return [AcquisitionConditionRequest] 
@@ -26,8 +26,14 @@ module Line
           #   @return [String,nil] Detailed description of the coupon. Displayed to users.
           attr_accessor :description
           # @!attribute [rw] end_timestamp
-          #   @return [Integer] Coupon expiration time (epoch seconds). Coupon cannot be used after this time.
+          #   @return [Integer,nil] End time for coupon acquisition and usage (epoch seconds). Users can acquire and use the coupon until this time. Do not specify with acquireEndTimestamp or expirationDay. 
           attr_accessor :end_timestamp
+          # @!attribute [rw] acquire_end_timestamp
+          #   @return [Integer,nil] End time for coupon acquisition (epoch seconds). Acquisition has no end time when this field is omitted. Specify with expirationDay, and do not specify with endTimestamp. 
+          attr_accessor :acquire_end_timestamp
+          # @!attribute [rw] expiration_day
+          #   @return [Integer,nil] Number of days a ticket remains usable after acquisition. The ticket expires at the end of the day this many days after it is acquired. 
+          attr_accessor :expiration_day
           # @!attribute [rw] image_url
           #   @return [String,nil] URL of the main image representing the coupon. Displayed in the coupon list.
           attr_accessor :image_url
@@ -57,7 +63,9 @@ module Line
           # @param barcode_image_url [String,nil] URL of the barcode image associated with the coupon. Used for in-store redemption.
           # @param coupon_code [String,nil] Unique code to be presented by the user to redeem the coupon. Optional.
           # @param description [String,nil] Detailed description of the coupon. Displayed to users.
-          # @param end_timestamp [Integer] Coupon expiration time (epoch seconds). Coupon cannot be used after this time.
+          # @param end_timestamp [Integer,nil] End time for coupon acquisition and usage (epoch seconds). Users can acquire and use the coupon until this time. Do not specify with acquireEndTimestamp or expirationDay. 
+          # @param acquire_end_timestamp [Integer,nil] End time for coupon acquisition (epoch seconds). Acquisition has no end time when this field is omitted. Specify with expirationDay, and do not specify with endTimestamp. 
+          # @param expiration_day [Integer,nil] Number of days a ticket remains usable after acquisition. The ticket expires at the end of the day this many days after it is acquired. 
           # @param image_url [String,nil] URL of the main image representing the coupon. Displayed in the coupon list.
           # @param max_use_count_per_ticket [Integer] Maximum number of times a single coupon ticket can be used. Use -1 to indicate no limit.
           # @param start_timestamp [Integer] Coupon start time (epoch seconds). Coupon can be used from this time.
@@ -71,7 +79,9 @@ module Line
             barcode_image_url: nil,
             coupon_code: nil,
             description: nil,
-            end_timestamp:,
+            end_timestamp: nil,
+            acquire_end_timestamp: nil,
+            expiration_day: nil,
             image_url: nil,
             max_use_count_per_ticket:,
             start_timestamp:,
@@ -88,6 +98,8 @@ module Line
             @coupon_code = coupon_code
             @description = description
             @end_timestamp = end_timestamp
+            @acquire_end_timestamp = acquire_end_timestamp
+            @expiration_day = expiration_day
             @image_url = image_url
             @max_use_count_per_ticket = max_use_count_per_ticket
             @start_timestamp = start_timestamp
