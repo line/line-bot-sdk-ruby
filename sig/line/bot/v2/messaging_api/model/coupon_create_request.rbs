@@ -11,13 +11,15 @@ module Line
   module Bot
     module V2
       module MessagingApi
-        # Request object for creating a coupon. Contains all configurable coupon properties.
+        # Request object for creating a coupon. Contains all configurable coupon properties. Specify the coupon period using one of these patterns: - endTimestamp - acquireEndTimestamp with expirationDay - expirationDay only - no period fields 
         class CouponCreateRequest
           attr_accessor acquisition_condition: AcquisitionConditionRequest
           attr_accessor barcode_image_url: String?
           attr_accessor coupon_code: String?
           attr_accessor description: String?
-          attr_accessor end_timestamp: Integer
+          attr_accessor end_timestamp: Integer?
+          attr_accessor acquire_end_timestamp: Integer?
+          attr_accessor expiration_day: Integer?
           attr_accessor image_url: String?
           attr_accessor max_use_count_per_ticket: Integer
           attr_accessor start_timestamp: Integer
@@ -32,7 +34,9 @@ module Line
           # @param barcode_image_url [String,nil] URL of the barcode image associated with the coupon. Used for in-store redemption.
           # @param coupon_code [String,nil] Unique code to be presented by the user to redeem the coupon. Optional.
           # @param description [String,nil] Detailed description of the coupon. Displayed to users.
-          # @param end_timestamp [Integer] Coupon expiration time (epoch seconds). Coupon cannot be used after this time.
+          # @param end_timestamp [Integer,nil] End time for coupon acquisition and usage (epoch seconds). Users can acquire and use the coupon until this time. Do not specify with acquireEndTimestamp or expirationDay. 
+          # @param acquire_end_timestamp [Integer,nil] End time for coupon acquisition (epoch seconds). Acquisition has no end time when this field is omitted. Specify with expirationDay, and do not specify with endTimestamp. 
+          # @param expiration_day [Integer,nil] Number of days a ticket remains usable after acquisition. The ticket expires at the end of the day this many days after it is acquired. 
           # @param image_url [String,nil] URL of the main image representing the coupon. Displayed in the coupon list.
           # @param max_use_count_per_ticket [Integer] Maximum number of times a single coupon ticket can be used. Use -1 to indicate no limit.
           # @param start_timestamp [Integer] Coupon start time (epoch seconds). Coupon can be used from this time.
@@ -46,7 +50,9 @@ module Line
             ?barcode_image_url: String?,
             ?coupon_code: String?,
             ?description: String?,
-            end_timestamp: Integer,
+            ?end_timestamp: Integer?,
+            ?acquire_end_timestamp: Integer?,
+            ?expiration_day: Integer?,
             ?image_url: String?,
             max_use_count_per_ticket: Integer,
             start_timestamp: Integer,

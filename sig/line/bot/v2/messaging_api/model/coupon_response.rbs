@@ -18,6 +18,8 @@ module Line
           attr_accessor coupon_code: String?
           attr_accessor description: String?
           attr_accessor end_timestamp: Integer?
+          attr_accessor acquire_end_timestamp: Integer?
+          attr_accessor expiration_day: Integer?
           attr_accessor image_url: String?
           attr_accessor max_acquire_count: Integer?
           attr_accessor max_use_count_per_ticket: Integer?
@@ -37,7 +39,9 @@ module Line
           # @param barcode_image_url [String,nil] URL of the barcode image associated with the coupon. Used for in-store redemption.
           # @param coupon_code [String,nil] Unique code to be presented by the user to redeem the coupon.
           # @param description [String,nil] Detailed description of the coupon. Displayed to users.
-          # @param end_timestamp [Integer,nil] Coupon expiration time (epoch seconds). Coupon cannot be used after this time.
+          # @param end_timestamp [Integer,nil] End time for coupon usage (epoch seconds). Contains the endTimestamp specified at creation, or a future timestamp when endTimestamp was omitted. 
+          # @param acquire_end_timestamp [Integer,nil] End time for coupon acquisition (epoch seconds). Null when acquisition has no end time. 
+          # @param expiration_day [Integer,nil] Number of days a ticket remains usable after acquisition. Null when the coupon does not expire based on the ticket acquisition date. 
           # @param image_url [String,nil] URL of the main image representing the coupon. Displayed in the coupon list.
           # @param max_acquire_count [Integer,nil] Maximum number of coupons that can be issued in total.
           # @param max_use_count_per_ticket [Integer,nil] Maximum number of times a single coupon ticket can be used.
@@ -57,6 +61,8 @@ module Line
             ?coupon_code: String?,
             ?description: String?,
             ?end_timestamp: Integer?,
+            ?acquire_end_timestamp: Integer?,
+            ?expiration_day: Integer?,
             ?image_url: String?,
             ?max_acquire_count: Integer?,
             ?max_use_count_per_ticket: Integer?,
