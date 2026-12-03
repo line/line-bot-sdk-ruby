@@ -866,6 +866,45 @@ describe 'MessagingApi::ApiClient' do
       expect(body).to be_a(Line::Bot::V2::MessagingApi::CouponCreateResponse)
       expect(body.coupon_id).to eq('01JWZKMV...')
     end
+
+    [
+      ['a shared deadline', { end_timestamp: 1751619751 }, { endTimestamp: 1751619751 }],
+      ['an acquisition deadline and ticket expiration',
+       { acquire_end_timestamp: 1751619751, expiration_day: 7 },
+       { acquireEndTimestamp: 1751619751, expirationDay: 7 }],
+      ['ticket expiration only', { expiration_day: 7 }, { expirationDay: 7 }],
+      ['no period fields', {}, {}]
+    ].each do |name, period, expected_period|
+      it "creates a coupon with #{name}" do
+        expected_body = {
+          title: '100Yen OFF',
+          startTimestamp: 1751619750,
+          visibility: 'PUBLIC',
+          maxUseCountPerTicket: 1,
+          timezone: 'ASIA_TOKYO',
+          acquisitionCondition: { type: 'normal' }
+        }.merge(expected_period)
+
+        stub = stub_request(:post, "https://api.line.me/v2/bot/coupon")
+               .with(body: expected_body)
+               .to_return(status: response_code, body: response_body, headers: { 'Content-Type' => 'application/json' })
+
+        request = Line::Bot::V2::MessagingApi::CouponCreateRequest.new(
+          title: '100Yen OFF',
+          start_timestamp: 1751619750,
+          visibility: 'PUBLIC',
+          max_use_count_per_ticket: 1,
+          timezone: 'ASIA_TOKYO',
+          acquisition_condition: Line::Bot::V2::MessagingApi::NormalAcquisitionConditionRequest.new,
+          **period
+        )
+
+        body = client.create_coupon(coupon_create_request: request)
+
+        expect(body.coupon_id).to eq('01JWZKMV...')
+        expect(stub).to have_been_requested.once
+      end
+    end
   end
 
   describe 'PUT /v2/bot/coupon/{couponId}/close' do
@@ -943,6 +982,34 @@ describe 'MessagingApi::ApiClient' do
       expect(body.acquisition_condition.max_acquire_count).to eq(1)
       expect(body.status).to eq("RUNNING")
       expect(body.created_timestamp).to eq(1751609750)
+    end
+  end
+
+  describe 'GET /v2/bot/coupon/{couponId} with period fields' do
+    let(:client) { Line::Bot::V2::MessagingApi::ApiClient.new(channel_access_token: 'test-channel-access-token') }
+
+    [[1751619751, 7], [nil, 7], [nil, nil]].each do |acquire_end_timestamp, expiration_day|
+      it "reads acquisition deadline #{acquire_end_timestamp.inspect} and expiration days #{expiration_day.inspect}" do
+        stub = stub_request(:get, "https://api.line.me/v2/bot/coupon/01JWZKMV...")
+               .to_return(
+                 status: 200,
+                 body: {
+                   couponId: '01JWZKMV...',
+                   endTimestamp: 1800000000,
+                   acquireEndTimestamp: acquire_end_timestamp,
+                   expirationDay: expiration_day
+                 }.to_json,
+                 headers: { 'Content-Type' => 'application/json' }
+               )
+
+        body = client.get_coupon_detail(coupon_id: '01JWZKMV...')
+
+        expect(body.coupon_id).to eq('01JWZKMV...')
+        expect(body.end_timestamp).to eq(1800000000)
+        expect(body.acquire_end_timestamp).to eq(acquire_end_timestamp)
+        expect(body.expiration_day).to eq(expiration_day)
+        expect(stub).to have_been_requested.once
+      end
     end
   end
 
