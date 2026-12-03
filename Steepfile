@@ -2,7 +2,6 @@ D = Steep::Diagnostic
 
 target :lib do
   signature "sig"
-  signature "sig-vendor"
 
   check "lib"
 

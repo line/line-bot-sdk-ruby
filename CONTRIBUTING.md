@@ -16,7 +16,6 @@ Run `bundle install` to install all dependencies for development.
 The project structure is as follows:
 - `lib`: The main library code.
 - `sig`: The RBS code.
-- `sig-vendor`: The RBS code outside this repository.
 - `spec`: The test code.
 - `examples`: Example projects that use the library.
 - `generator`: The code generator for the library.
