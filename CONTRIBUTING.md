@@ -1,12 +1,16 @@
 # How to contribute to LINE Bot SDK for Ruby project
 
-First of all, thank you so much for taking your time to contribute!
-LINE Bot SDK for Ruby is not very different from any other open source projects you are aware of.
-It will be amazing if you could help us by doing any of the following:
+As of December 2026, this project no longer accepts pull requests.
 
-- File an issue in [the issue tracker](https://github.com/line/line-bot-sdk-ruby/issues) to report bugs and propose new features and improvements.
-- Ask a question using [the issue tracker](https://github.com/line/line-bot-sdk-ruby/issues).
-- Contribute your work by sending [a pull request](https://github.com/line/line-bot-sdk-ruby/pulls).
+We appreciate everyone who wants to help improve this project.
+
+Please report bugs and share ideas for improvements by [opening an issue][issue-tracker].
+You do not need to provide code. Tell us about the problem you are experiencing or the behavior you
+would like, and we can consider implementing the changes ourselves.
+
+[issue-tracker]: https://github.com/line/line-bot-sdk-ruby/issues
+
+You can also ask questions in the issue tracker.
 
 ## Development
 ### Install dependencies
@@ -42,7 +46,7 @@ Especially for bug fixes, please follow this flow for testing and development:
 
 ### Run your code in your local
 [Example projects](examples/v2) depend on this repository directly.
-You can use new or fixed gem in example projects before submitting a pull request.
+You can use new or fixed gem in example projects during development.
 
 ### Run all CI tasks in your local
 `Rakefile` defines almost all tasks.
@@ -82,11 +86,13 @@ Before pushing your changes, run the following command to check YARD documentati
 bundle exec yard stats ./lib/line/bot/v2 --fail-on-warning
 ```
 This will fail if there are missing doc comments or any YARD-specific warnings.
-Make sure to fix any issues before creating a pull request.
+Make sure to fix any issues found during development.
 
 For more details on how to write YARD doc comments, refer to YARD’s official [Getting Started guide](https://rubydoc.info/gems/yard/file/docs/GettingStarted.md).
 
 ### Contributor license agreement
 
-When you send a pull request and it's a non-trivial change beyond fixing typos, please make sure to sign [the ICLA (individual contributor license agreement)](https://cla-assistant.io/line/line-bot-sdk-ruby).
+For past non-trivial contributions beyond typo fixes, please make sure to sign
+[the ICLA (individual contributor license
+agreement)](https://cla-assistant.io/line/line-bot-sdk-ruby).
 Please [contact us](mailto:dl_oss_dev@linecorp.com) if you need the CCLA (corporate contributor license agreement).
